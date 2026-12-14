@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Footprint: Your Online Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Main Game Stage -->
+    <main class="game-frame" id="game-frame" aria-live="polite">
+      <!-- Dynamic Background Layer (Kamar Kos / Kampus / Kafe) -->
+      <div class="scene-bg bg-room" id="scene-bg">
+        <div class="bg-window">
+          <div class="window-pane"></div>
+          <div class="window-pane"></div>
+          <div class="window-pane"></div>
+          <div class="window-pane"></div>
+          <div class="window-sun" id="window-sun"></div>
+        </div>
+        <div class="bg-poster poster-left">
+          <span class="poster-square"></span>
+          <span class="poster-lines"></span>
+        </div>
+        <div class="bg-poster poster-right">
+          <span class="poster-bar bar-1"></span>
+          <span class="poster-bar bar-2"></span>
+          <span class="poster-bar bar-3"></span>
+        </div>
+        <div class="bg-sparkle sparkle-1">✦</div>
+        <div class="bg-sparkle sparkle-2">✦</div>
+        <div class="bg-desk"></div>
+        <div class="bg-plant">
+          <div class="plant-leaf leaf-l"></div>
+          <div class="plant-leaf leaf-r"></div>
+          <div class="plant-pot"></div>
+        </div>
+      </div>
+
+      <!-- Top Bar (Scene Badge + HUD Stats) -->
+      <header class="top-hud hidden" id="top-hud">
+        <div class="scene-header">
+          <div class="scene-pill" id="scene-pill">Pagi Hari — Kamar Nara</div>
+          <h2 class="scene-title hidden" id="scene-title">SKENARIO 01 — Izin Aplikasi</h2>
+        </div>
+
+        <aside class="stats-panel" id="stats-panel" aria-label="Indikator Status">
+          <div class="stat-row">
+            <span class="stat-label">🛡️ Perlindungan Privasi</span>
+            <div class="stat-bar-wrap">
+              <div class="stat-bar bar-privacy" id="bar-privacy" style="width: 50%"></div>
+            </div>
+            <span class="stat-val" id="val-privacy">50</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">🔐 Keamanan Akun</span>
+            <div class="stat-bar-wrap">
+              <div class="stat-bar bar-security" id="bar-security" style="width: 50%"></div>
+            </div>
+            <span class="stat-val" id="val-security">50</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">📡 Eksposur Digital</span>
+            <div class="stat-bar-wrap">
+              <div class="stat-bar bar-exposure" id="bar-exposure" style="width: 50%"></div>
+            </div>
+            <span class="stat-val" id="val-exposure">50</span>
+          </div>
+        </aside>
+      </header>
+
+      <!-- MAIN MENU SCREEN -->
+      <section class="screen screen-menu" id="screen-menu">
+        <div class="menu-layout">
+          <div class="menu-character-col">
+            <div class="nara-mascot mood-happy" id="menu-nara" aria-hidden="true"></div>
+          </div>
+
+          <div class="menu-actions-col">
+            <div class="game-logo">
+              <h1>DIGITAL<br />FOOTPRINT</h1>
+              <span class="subtitle-pill">Your Online Life</span>
+              <p class="tagline">Game Edukasi Etika Profesi &amp; Keamanan Data Pribadi</p>
+            </div>
+
+            <div class="menu-buttons">
+              <button class="btn btn-primary" id="btn-start">Mulai Bermain</button>
+              <button class="btn btn-secondary" id="btn-howto">Cara Bermain</button>
+              <button class="btn btn-secondary" id="btn-settings">Pengaturan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISUAL NOVEL / SCENARIO / CONSEQUENCE SCREEN -->
+      <section class="screen screen-play hidden" id="screen-play">
+        <div class="stage-middle">
+          <!-- Character Nara -->
+          <div class="character-stage">
+            <div class="nara-mascot mood-neutral" id="play-nara"></div>
+          </div>
+
+          <!-- Interactive Phone Mockup -->
+          <div class="phone-stage hidden" id="phone-stage">
+            <div class="phone-card">
+              <div class="phone-header">
+                <span class="phone-dot"></span>
+                <span id="phone-title">📱 Ponsel Nara</span>
+              </div>
+              <div class="phone-body" id="phone-body"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dialogue & Choice Area -->
+        <div class="dialogue-area">
+          <div class="speaker-tag hidden" id="speaker-tag">Nara</div>
+          <div class="dialogue-box">
+            <p class="dialogue-text" id="dialogue-text"></p>
+            <div class="ethics-note hidden" id="ethics-note"></div>
+          </div>
+
+          <!-- Delta Badges + Next Button -->
+          <div class="dialogue-footer" id="dialogue-footer">
+            <div class="delta-badges hidden" id="delta-badges"></div>
+            <button class="btn btn-primary btn-next" id="btn-next">Lanjutkan ▶</button>
+          </div>
+
+          <!-- 3 Choices -->
+          <div class="choices-grid hidden" id="choices-grid"></div>
+        </div>
+      </section>
+
+      <!-- FINAL ENDING SCREEN -->
+      <section class="screen screen-ending hidden" id="screen-ending">
+        <div class="ending-card">
+          <div class="ending-top">
+            <div class="ending-badge" id="ending-badge">🏅 Digital Learner</div>
+            <h2 class="ending-title" id="ending-title">Sudah Cukup Baik!</h2>
+            <p class="ending-subtitle" id="ending-subtitle"></p>
+          </div>
+
+          <div class="ending-body">
+            <div class="ending-nara-wrap">
+              <div class="nara-mascot mood-happy" id="ending-nara"></div>
+              <p class="ending-quote" id="ending-quote"></p>
+            </div>
+
+            <div class="ending-summary">
+              <h3>Ringkasan Skor Akhir</h3>
+              <div class="ending-stats" id="ending-stats"></div>
+              <div class="ending-tips" id="ending-tips"></div>
+            </div>
+          </div>
+
+          <div class="ending-actions">
+            <button class="btn btn-primary" id="btn-play-again">Main Lagi</button>
+            <button class="btn btn-secondary" id="btn-review">Tinjau Keputusanku</button>
+            <button class="btn btn-secondary" id="btn-back-menu">Menu Utama</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODALS -->
+      <div class="modal-backdrop hidden" id="modal-howto" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3>📖 Cara Bermain</h3>
+            <button class="modal-close" data-close="modal-howto" aria-label="Tutup">✕</button>
+          </div>
+          <div class="modal-content">
+            <p>Kamu berperan sebagai <strong>Nara</strong>, mahasiswa semester 3 yang menjalani aktivitas digital selama satu hari penuh.</p>
+            <ul class="howto-list">
+              <li><strong>Hadapi 5 Skenario Nyata:</strong> Izin aplikasi, pesan phishing, media sosial, keamanan Wi-Fi publik, dan etika privasi orang lain.</li>
+              <li><strong>Pilih Tindakan Terbaik:</strong> Setiap skenario memiliki 3 opsi (A, B, C) dengan konsekuensi berbeda.</li>
+              <li><strong>Pantau 3 Indikator Status:</strong>
+                <ul>
+                  <li>🛡️ <strong>Perlindungan Privasi:</strong> Seberapa baik kamu menjaga data pribadi &amp; orang lain.</li>
+                  <li>🔐 <strong>Keamanan Akun:</strong> Ketahanan akun dari peretasan dan pencurian kredensial.</li>
+                  <li>📡 <strong>Eksposur Digital:</strong> Risiko jejak digital yang tersebar (semakin rendah semakin baik).</li>
+                </ul>
+              </li>
+              <li><strong>Raih Predikat Akhir:</strong> Jadilah <em>Privacy Guardian</em> dengan keputusan yang aman dan etis!</li>
+            </ul>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" data-close="modal-howto">Mengerti</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-backdrop hidden" id="modal-settings" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3>⚙️ Pengaturan</h3>
+            <button class="modal-close" data-close="modal-settings" aria-label="Tutup">✕</button>
+          </div>
+          <div class="modal-content settings-list">
+            <label class="setting-item">
+              <span>🎵 Musik Latar</span>
+              <input type="checkbox" id="toggle-music" />
+            </label>
+            <label class="setting-item">
+              <span>🔊 Efek Suara (SFX)</span>
+              <input type="checkbox" id="toggle-sfx" checked />
+            </label>
+            <label class="setting-item">
+              <span>⚡ Efek Ketikan Teks (Typewriter)</span>
+              <input type="checkbox" id="toggle-typewriter" checked />
+            </label>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" data-close="modal-settings">Simpan &amp; Tutup</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-backdrop hidden" id="modal-review" role="dialog" aria-modal="true">
+        <div class="modal-card modal-wide">
+          <div class="modal-header">
+            <h3>📋 Tinjau Keputusanku</h3>
+            <button class="modal-close" data-close="modal-review" aria-label="Tutup">✕</button>
+          </div>
+          <div class="modal-content" id="review-list"></div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" data-close="modal-review">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Music Toggle & Scene Navigation -->
+    <footer class="bottom-bar">
+      <button class="pill-btn" id="btn-music-quick">🎵 Musik: OFF</button>
+      <nav class="scene-nav" id="scene-nav" aria-label="Navigasi Scene">
+        <button class="nav-btn active" data-jump="menu">Main Menu</button>
+        <button class="nav-btn" data-jump="intro">Intro</button>
+        <button class="nav-btn" data-jump="s1">Skenario 1</button>
+        <button class="nav-btn" data-jump="s2">Skenario 2</button>
+        <button class="nav-btn" data-jump="s3">Skenario 3</button>
+        <button class="nav-btn" data-jump="s4">Skenario 4</button>
+        <button class="nav-btn" data-jump="s5">Skenario 5</button>
+        <button class="nav-btn" data-jump="ending">Ending</button>
+      </nav>
+      <p class="nav-hint">Gunakan tombol navigasi untuk mencoba setiap scene. Musik dapat dinyalakan atau dimatikan.</p>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
